@@ -1,0 +1,54 @@
+name: urban2vec_full
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  # Core Python
+  - python=3.8
+
+  # Numerical and data processing
+  - numpy>=1.19.0
+  - pandas>=1.1.0
+  - scipy>=1.5.0
+
+  # Machine learning and statistics
+  - scikit-learn>=0.24.0
+  - statsmodels>=0.12.0
+
+  # Deep learning (PyTorch ecosystem)
+  - pytorch>=1.8.0
+  - torchvision>=0.9.0
+
+  # Image processing
+  - pillow>=8.0.0
+  - scikit-image>=0.18.0
+
+  # Visualization
+  - matplotlib>=3.3.0
+  - ipython>=7.20.0  # For interactive plotting tools
+
+  # Geographic calculations
+  - geopy>=2.0.0
+
+  # Progress bars
+  - tqdm>=4.50.0
+
+  # Web requests (for Yelp API)
+  - requests>=2.25.0
+
+  # NLP and word embeddings
+  - gensim>=4.0.0
+
+  # Package management
+  - pip
+
+  # Optional: For CUDA support with PyTorch
+  # Uncomment the following lines and remove the standard pytorch/torchvision lines above
+  # - pytorch>=1.8.0 cudatoolkit=11.1
+  # - torchvision>=0.9.0 cudatoolkit=11.1
+
+# Additional pip packages (if needed via pip)
+# These can be installed via pip after environment creation
+# - pip:
+#   - some-pypi-only-package>=1.0.0

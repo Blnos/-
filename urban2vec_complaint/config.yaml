@@ -1,0 +1,54 @@
+# Urban2Vec投诉预测项目配置文件
+
+# 数据路径配置
+paths:
+  # 输入数据路径
+  image_root: "./街景图片/"  # 图片根目录，包含社区子文件夹
+  complaints_csv: "./complaints.csv"  # 投诉数据CSV文件
+
+  # 中间文件路径
+  metadata_csv: "./metadata.csv"  # 元数据CSV文件
+  context_pickle: "./context_knn.pickle"  # 上下文关系pickle文件
+  train_pairs_pickle: "./train_pair_knn.pickle"  # 训练对pickle文件
+  val_pairs_pickle: "./val_pair_knn.pickle"  # 验证对pickle文件
+
+  # 输出文件路径
+  embeddings_csv: "./community_embeddings.csv"  # 社区嵌入向量CSV
+  model_checkpoint: "./checkpoints/street_view_best.tar"  # 训练好的模型文件
+  prediction_results: "./prediction_results"  # 预测结果目录
+
+# Stage1训练配置
+stage1_training:
+  embedding_dim: 50  # 嵌入维度（50或200）
+  batch_size: 32
+  num_epochs: 20
+  learning_rate: 0.0005
+  margin: 5.0  # MarginRankingLoss边界值
+  num_workers: 4
+
+# 训练对构建配置
+pair_building:
+  k_neighbors: 6  # K近邻数量
+  train_ratio: 0.8  # 训练集比例
+
+# 投诉预测配置
+prediction:
+  cv_folds: 5  # 交叉验证折数
+  models: ["Ridge", "SVR", "RandomForest", "XGBoost"]  # 使用的模型
+
+  # 目标列（必须与complaints.csv中的列名一致）
+  target_columns:
+    - total_complaints
+    - house_management
+    - traffic_municipal
+    - public_service
+    - social_affairs
+    - market_economy
+    - urban_rural
+    - OTHER
+
+# 通用配置
+general:
+  seed: 42  # 随机种子
+  device: "auto"  # 设备：auto/cpu/cuda
+  log_level: "INFO"  # 日志级别：DEBUG/INFO/WARNING/ERROR
